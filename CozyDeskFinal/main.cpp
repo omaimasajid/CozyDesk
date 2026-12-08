@@ -21,7 +21,7 @@ int main(int argc, char *argv[])
     lightPalette.setColor(QPalette::HighlightedText, QColor(255, 255, 255));
     app.setPalette(lightPalette);
 
-
+    window.setWindowIcon(QIcon(":/CozyDeskFinal/catIcon.ico"));
     window.show();
     window.setWindowTitle("Cozy Desk");
     return app.exec();

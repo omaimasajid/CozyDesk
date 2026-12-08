@@ -1,4 +1,5 @@
 #include "MusicPlayer.h"
+#include <qmessagebox.h>
 
 MusicPlayer::MusicPlayer(QObject* p) : QObject(p) {
 	mp = new QMediaPlayer(this);
@@ -36,6 +37,10 @@ void MusicPlayer::setVolume(int v) {
 	float value;
 	value = v / 100.0;    // between 0.0 - 0.1
 	ao->setVolume(value);
+}
+
+bool MusicPlayer::hasSongs() const {
+	return !playlist.empty();
 }
 
 void MusicPlayer::playSong() {

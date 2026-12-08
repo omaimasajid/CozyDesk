@@ -17,8 +17,8 @@
    <widget class="QFrame" name="petFrame">
     <property name="geometry">
      <rect>
-      <x>10</x>
-      <y>10</y>
+      <x>9</x>
+      <y>9</y>
       <width>211</width>
       <height>201</height>
      </rect>

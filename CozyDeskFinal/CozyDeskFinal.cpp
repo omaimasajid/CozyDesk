@@ -8,6 +8,7 @@
 #include <QFileInfo>
 #include <QFile>
 #include <QWidget.h>
+#include <qmessagebox.h>
 
 CozyDeskFinal::CozyDeskFinal(QWidget* parent)
     : QMainWindow(parent)
@@ -67,7 +68,17 @@ CozyDeskFinal::CozyDeskFinal(QWidget* parent)
 
     connect(ui.playButton, &QPushButton::clicked, this, [this]() {
         if (ui.playButton->text() == "▶") {
-            ui.playButton->setText("ⅠⅠ");
+            if (!MP->hasSongs()) {
+                QMessageBox msg(NULL);
+                msg.setWindowTitle("CozyDesk");
+                msg.setText("No song added to play.");
+                msg.setInformativeText("Add a song from your files first.");
+                QIcon icon(":/CozyDeskFinal/sad.png");
+                msg.setIconPixmap(icon.pixmap(QSize(50, 50)));
+                msg.exec();
+                return;
+            }
+            ui.playButton->setText("II");
             MP->playSong();
         }
         else {

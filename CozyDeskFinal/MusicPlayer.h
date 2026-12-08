@@ -20,6 +20,7 @@ public:
 	void playSongAt(int i);
 	int getSongIndex();
 	void toggleRepeat();
+	bool hasSongs() const;
 	qint64 getDuration();   //qint64 datatype for large nums, used for millisec
 signals:
 	void positionChange(qint64 p);

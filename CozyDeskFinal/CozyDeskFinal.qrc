@@ -5,5 +5,7 @@
         <file>petsprites/idle.png</file>
         <file>petsprites/music.png</file>
         <file>style.qss</file>
+        <file>catIcon.ico</file>
+        <file>sad.png</file>
     </qresource>
 </RCC>

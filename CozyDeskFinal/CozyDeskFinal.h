@@ -15,6 +15,9 @@ public:
     CozyDeskFinal(QWidget *parent = nullptr);
     ~CozyDeskFinal();
 
+protected:
+    bool eventFilter(QObject* watched, QEvent* event) override;
+
 private:
     Ui::CozyDeskFinalClass ui;
     MusicPlayer* MP;

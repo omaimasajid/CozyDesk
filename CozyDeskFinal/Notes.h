@@ -14,7 +14,9 @@ public:
     
     // a setup function that would run when program runs
     void setup();
-
+    void toggleItalic();
+    void toggleUnderline();
+    void setHeadingLevel(int level);
 public slots:
     void newNote();
     void saveCurrentNote();

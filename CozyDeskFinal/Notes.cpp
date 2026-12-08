@@ -33,7 +33,7 @@ QString Notes::notesDir() const {
 // function to sanitize note names for safe use as filenames by replacing invalid characters with underscores
 QString Notes::sanitize(const QString& name) const {
     QString s = name;
-	s.replace(QRegularExpression("[\\\\/:*?\"<>|]"), "_"); //replaces invalid filename characters with underscores
+    s.replace(QRegularExpression("[\\\\/:*?\"<>|]"), "_"); //replaces invalid filename characters with underscores
     return s;
 }
 
@@ -122,7 +122,7 @@ void Notes::onNoteSelected(QListWidgetItem* current, QListWidgetItem* previous) 
 
     //actual switching happens below
 
-    currentNote = current->text(); 
+    currentNote = current->text();
     titleEdit->setText(currentNote);
     editor->setHtml(notes.value(currentNote));
     editor->setFocus();
@@ -143,7 +143,7 @@ void Notes::onTitleChanged() {
         QString html = notes.take(currentNote);
         notes[newName] = html;
 
-		//changes stuff in the list widget
+        //changes stuff in the list widget
         if (list->currentItem())
             list->currentItem()->setText(newName);
         currentNote = newName;
@@ -154,13 +154,66 @@ void Notes::onTitleChanged() {
 
 
 void Notes::toggleBold() {
+    if (!editor) return;
     QTextCharFormat fmt; //this is a format holder
     fmt.setFontWeight(editor->fontWeight() == QFont::Bold ? QFont::Normal : QFont::Bold);
     editor->textCursor().mergeCharFormat(fmt); //whatever highlighted by cursort
     editor->setFocus();
 }
 
+void Notes::toggleItalic() {
+    if (!editor) return;
+    QTextCharFormat fmt;
+    fmt.setFontItalic(!editor->fontItalic());
+    editor->textCursor().mergeCharFormat(fmt);
+    editor->setFocus();
+}
+
+void Notes::toggleUnderline() {
+    if (!editor) return;
+    QTextCharFormat fmt;
+    fmt.setFontUnderline(!editor->fontUnderline());
+    editor->textCursor().mergeCharFormat(fmt);
+    editor->setFocus();
+}
+
+void Notes::setHeadingLevel(int level) {
+    if (!editor) return;
+
+    QTextCursor cursor = editor->textCursor();
+    cursor.beginEditBlock();
+    cursor.select(QTextCursor::BlockUnderCursor);
+
+    QTextCharFormat fmt;
+    switch (level) {
+    case 1: // Heading 1
+        fmt.setFontPointSize(22);
+        fmt.setFontWeight(QFont::Bold);
+        break;
+    case 2: // Heading 2
+        fmt.setFontPointSize(17);
+        fmt.setFontWeight(QFont::Bold);
+        break;
+    case 3: // Heading 3
+        fmt.setFontPointSize(13);
+        fmt.setFontWeight(QFont::DemiBold);
+        break;
+    default: // Normal text matching your UI font size
+        fmt.setFontPointSize(13);
+        fmt.setFontWeight(QFont::Normal);
+        break;
+    }
+
+    cursor.mergeCharFormat(fmt);
+    cursor.clearSelection();
+    cursor.endEditBlock();
+
+    editor->setTextCursor(cursor);
+    editor->setFocus();
+}
+
 void Notes::insertHeading() {
+    if (!editor) return;
     QTextCursor cursor = editor->textCursor(); //making a vairable that holds the cursor's postion
 
     // this makes it so the entire line remains selected when we click the ehaidng buton
@@ -174,7 +227,7 @@ void Notes::insertHeading() {
 
     if (fmt.fontPointSize() == 22 && fmt.fontWeight() == QFont::Bold) {
         QTextCharFormat normal;
-        normal.setFontPointSize(10);
+        normal.setFontPointSize(13);
         normal.setFontWeight(QFont::Normal);
         cursor.mergeCharFormat(normal);
     }
@@ -192,6 +245,7 @@ void Notes::insertHeading() {
 }
 
 void Notes::insertBullet() {
+    if (!editor) return;
     QTextCursor cursor = editor->textCursor();
     QTextListFormat fmt;
     fmt.setStyle(QTextListFormat::ListDisc);

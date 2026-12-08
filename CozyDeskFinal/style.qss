@@ -1,148 +1,224 @@
-QMainWindow {
-    background-image: url(petsprites/bg.jpeg);
-    background-repeat: no-repeat;
-    background-position: center;
-}
-
-
 QMainWindow, QWidget {
-    color: #1a1a3e;
-    font-family: "Segoe UI";
+    background-color: #E7ECF8;
+    color: #1E2230;
+    font-family: "Inter", "Segoe UI", "Arial", sans-serif;
     font-size: 13px;
 }
 
-QFrame {
-    background: rgba(210, 218, 245, 170);
+QFrame#sideBar {
+    background-color: #B9C7E8;
     border: none;
-    border-radius: 12px;
+    border-radius: 0px;
+}
+
+/* Remove big white box / offset blue tint on outer frames */
+QFrame {
+    background-color: transparent;
+    border: none;
+}
+
+    QFrame#notesToolbar {
+        background-color: #EBF0FA;
+        border: 1px solid #C8D3EC;
+        border-radius: 10px;
+    }
+
+QLabel#TimerLabel,
+QLabel#NoteLabel,
+QLabel#ToDoLabel,
+QLabel#summaryLabel {
+    font-size: 17px;
+    font-weight: 700;
+    color: #1E2230;
+    background-color: transparent;
+}
+
+QLabel#timeLabel {
+    font-size: 40px;
+    font-weight: 800;
+    color: #1E2230;
+    background-color: transparent;
+}
+
+QLabel {
+    color: #526287;
+    font-size: 12px;
+    background-color: transparent;
 }
 
 QPushButton {
-    background: rgba(130, 160, 220, 180);
-    border: 1px solid rgba(100, 130, 200, 150);
-    border-radius: 6px;
-    color: #ffffff;
-    font-weight: bold;
-    padding: 4px 12px;
-    min-height: 22px;
+    background-color: #526287;
+    color: #F7F9FE;
+    border: none;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    min-height: 24px;
 }
 
     QPushButton:hover {
-        background: rgba(110, 140, 210, 220);
+        background-color: #3D4B6B;
     }
 
     QPushButton:pressed {
-        background: rgba(80, 110, 190, 255);
+        background-color: #2B3650;
     }
 
-QTextEdit, QLineEdit, QSpinBox, QTimeEdit {
-    background: rgba(235, 238, 255, 160);
-    border: 1px solid rgba(100, 130, 200, 100);
-    border-radius: 8px;
-    color: #1a1a3e;
-    padding: 4px;
+    QPushButton#btnHeading,
+    QPushButton#btnBullet,
+    QPushButton#btnBold,
+    QPushButton#btnSave,
+    QPushButton#btnNewNote,
+    QPushButton#btnDeleteNote,
+    QPushButton#startTime,
+    QPushButton#pauseTime,
+    QPushButton#resetTime,
+    QPushButton#addTask,
+    QPushButton#delTask,
+    QPushButton#volButton,
+    QPushButton#prevButton,
+    QPushButton#nextButton,
+    QPushButton#repeatButton,
+    QPushButton#fileButton,
+    QPushButton#playButton {
+        background-color: #EEF3FC;
+        color: #1E2230;
+        border: 1px solid #C6D1EA;
+        border-radius: 8px;
+        padding: 4px;
+        min-width: 36px;
+        max-width: 36px;
+        min-height: 36px;
+        max-height: 36px;
+    }
+
+        QPushButton#btnHeading:hover,
+        QPushButton#btnBullet:hover,
+        QPushButton#btnBold:hover,
+        QPushButton#btnSave:hover,
+        QPushButton#btnNewNote:hover,
+        QPushButton#btnDeleteNote:hover,
+        QPushButton#startTime:hover,
+        QPushButton#pauseTime:hover,
+        QPushButton#resetTime:hover,
+        QPushButton#addTask:hover,
+        QPushButton#delTask:hover,
+        QPushButton#volButton:hover,
+        QPushButton#prevButton:hover,
+        QPushButton#nextButton:hover,
+        QPushButton#repeatButton:hover,
+        QPushButton#fileButton:hover,
+        QPushButton#playButton:hover {
+            background-color: #DCE4F7;
+            border-color: #9FB1DC;
+        }
+
+QLineEdit, QTextEdit, QSpinBox, QTimeEdit {
+    background-color: #FFFFFF;
+    color: #1E2230;
+    border: 1px solid #C8D3EC;
+    border-radius: 10px;
+    padding: 5px 9px;
+    font-size: 13px;
+    selection-background-color: #526287;
+    selection-color: #FFFFFF;
 }
 
-QSpinBox, QTimeEdit {
-    border-radius: 6px;
-    padding: 2px;
-}
+    QTextEdit#noteEditor {
+        background-color: #FFFFFF;
+        border: 1px solid #CFD8EE;
+        border-radius: 12px;
+        color: #1E2230;
+        padding: 10px;
+    }
 
 QListWidget {
-    background: rgba(225, 230, 250, 150);
-    border: 1px solid rgba(100, 130, 200, 100);
-    border-radius: 8px;
-    color: #1a1a3e;
+    background-color: #FFFFFF;
+    color: #1E2230;
+    border: 1px solid #D6DFF2;
+    border-radius: 12px;
+    padding: 4px;
+    font-size: 13px;
 }
 
-    QListWidget::item:selected {
-        background: rgba(130, 160, 220, 180);
-        color: #ffffff;
-        border-radius: 4px;
+    QListWidget::item {
+        padding: 6px 8px;
+        border-bottom: 1px solid #EBF0FA;
+        border-radius: 6px;
+    }
+
+        QListWidget::item:selected {
+            background-color: #DCE4F7;
+            color: #1E2230;
+        }
+
+QCheckBox::indicator {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    border: 1.5px solid #8A9CC4;
+    background-color: #FFFFFF;
+}
+
+    QCheckBox::indicator:checked {
+        background-color: #526287;
+        border-color: #526287;
+    }
+
+QRadioButton::indicator {
+    width: 14px;
+    height: 14px;
+    border-radius: 7px;
+    border: 1.5px solid #8A9CC4;
+    background-color: #FFFFFF;
+}
+
+    QRadioButton::indicator:checked {
+        background-color: #526287;
+        border-color: #526287;
     }
 
 QComboBox {
-    background: rgba(210, 218, 245, 180);
-    border: 1px solid rgba(100, 130, 200, 120);
-    border-radius: 6px;
-    color: #1a1a3e;
+    background-color: #FFFFFF;
+    color: #1E2230;
+    border: 1px solid #C8D3EC;
+    border-radius: 8px;
     padding: 4px 8px;
 }
 
-QLabel, QCheckBox, QRadioButton {
-    background: transparent;
-    border: none;
-    border-radius: 0px;
-    color: #1a1a3e;
-}
-
-    QRadioButton::indicator {
-        width: 13px;
-        height: 13px;
-        border-radius: 7px;
-        border: 2px solid rgba(100, 130, 200, 200);
-        background: white;
-    }
-
-        QRadioButton::indicator:checked {
-            background: #6480dc;
-            border: 2px solid #6480dc;
-        }
-
 QSlider::groove:horizontal {
-    background: rgba(100, 130, 200, 100);
-    height: 3px;
+    background-color: #C8D3EC;
+    height: 4px;
     border-radius: 2px;
 }
 
 QSlider::handle:horizontal {
-    background: #6480dc;
-    width: 12px;
-    height: 12px;
-    border-radius: 6px;
+    background-color: #526287;
+    width: 14px;
+    height: 14px;
+    border-radius: 7px;
     margin: -5px 0;
 }
 
-QPushButton#volButton, QPushButton#prevButton,
-QPushButton#nextButton, QPushButton#repeatButton,
-QPushButton#fileButton, QPushButton#playButton {
-    background: transparent;
-    border: none;
-    color: #3a4a8a;
-    font-size: 18px;
-    padding: 2px;
-    min-height: 0px;
-    min-width: 0px;
+/* Card frames for Timer, Music Player, and To-Do (pet stays frameless) */
+QFrame#timerFrame,
+QFrame#musicFrame,
+QFrame#todoFrame {
+    background-color: #F7F9FE;
+    border: 1px solid #CFD8EE;
+    border-radius: 14px;
 }
 
-    QPushButton#volButton:hover, QPushButton#prevButton:hover,
-    QPushButton#nextButton:hover, QPushButton#repeatButton:hover,
-    QPushButton#fileButton:hover, QPushButton#playButton:hover {
-        color: #6480dc;
-        background: transparent;
-    }
-
-QLabel#timeLabel {
-    font-family: "Impact";
-    font-size: 48px;
-    font-weight: bold;
-    color: #2a3a7a;
+/* Keep pet area completely transparent & borderless */
+QFrame#petFrame {
+    background-color: transparent;
     border: none;
 }
 
-QLabel#TimerLabel, QLabel#NoteLabel, QLabel#ToDoLabel {
-    font-family: "Impact";
-    font-size: 22px;
-    font-weight: bold;
-    color: #2a3a7a;
-    border: none;
-}
 
-QPushButton#btnHeading, QPushButton#btnBullet, QPushButton#btnBold {
-    min-width: 30px;
-    max-width: 30px;
-    min-height: 30px;
-    max-height: 30px;
-    padding: 0px;
-    font-size: 13px;
+QFrame#todolistFrame {
+    background-color: #F7F9FE;
+    border: 1px solid #CFD8EE;
+    border-radius: 14px;
 }

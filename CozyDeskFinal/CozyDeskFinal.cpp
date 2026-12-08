@@ -7,8 +7,46 @@
 #include <Qlistwidget>
 #include <QFileInfo>
 #include <QFile>
+#include <QDir>
+#include <QCoreApplication>
 #include <QWidget.h>
 #include <qmessagebox.h>
+#include <QPushButton>
+#include <QEvent>
+#include <QCursor>
+#include <QIcon>
+#include <QSize>
+#include <QFileDialog>
+#include <QMediaPlayer>
+#include <QAudioOutput>
+#include <QSystemTrayIcon>
+#include <QStyle>
+#include <QComboBox>
+#include <QDebug>
+#include <QHBoxLayout>
+
+namespace {
+    QIcon loadIconAsset(const QString& relativePath)
+    {
+        const QStringList candidates = {
+            QCoreApplication::applicationDirPath() + "/" + relativePath,
+            QDir::currentPath() + "/" + relativePath,
+            relativePath
+        };
+
+        for (const QString& path : candidates) {
+            if (QFileInfo::exists(path)) {
+                QIcon icon(path);
+                if (!icon.pixmap(24, 24).isNull()) {
+                    return icon;
+                }
+            }
+        }
+
+        qWarning() << "Could not load icon:" << relativePath;
+        return QIcon();
+    }
+} // namespace
 
 CozyDeskFinal::CozyDeskFinal(QWidget* parent)
     : QMainWindow(parent)
@@ -16,9 +54,10 @@ CozyDeskFinal::CozyDeskFinal(QWidget* parent)
     ui.setupUi(this);
     // this is for the fancy style
     QFile file("style.qss");
-    file.open(QFile::ReadOnly);
-    setStyleSheet(QString(file.readAll()));
-  
+    if (file.open(QFile::ReadOnly)) {
+        setStyleSheet(QString::fromUtf8(file.readAll()));
+    }
+
 
     // background
 
@@ -26,14 +65,54 @@ CozyDeskFinal::CozyDeskFinal(QWidget* parent)
     palette.setBrush(QPalette::Window, QPixmap("petsprites/bg.jpeg").scaled(size(), Qt::IgnoreAspectRatio, Qt::SmoothTransformation));
     setPalette(palette);
 
-    
 
-  //stuff for he buttons
-    ui.btnNewNote->setText("New");
+
+    //stuff for the buttons & icons (24x24 in petsprites/)
     ui.btnBold->setText("B");
-    ui.btnHeading->setText("H");
-    ui.btnBullet->setText("*");
-    ui.btnDeleteNote->setText("Del");
+
+    const QSize iconSize(24, 24);
+
+    ui.btnNewNote->setIcon(loadIconAsset("petsprites/plus.png"));
+    ui.btnNewNote->setIconSize(iconSize);
+    ui.btnNewNote->setText("");
+
+    ui.btnHeading->setIcon(loadIconAsset("petsprites/letter-h.png"));
+    ui.btnHeading->setIconSize(iconSize);
+    ui.btnHeading->setText("");
+
+    ui.btnBullet->setIcon(loadIconAsset("petsprites/list.png"));
+    ui.btnBullet->setIconSize(iconSize);
+    ui.btnBullet->setText("");
+
+    ui.btnSave->setIcon(loadIconAsset("petsprites/save.png"));
+    ui.btnSave->setIconSize(iconSize);
+    ui.btnSave->setText("");
+
+    ui.btnDeleteNote->setIcon(loadIconAsset("petsprites/trash.png"));
+    ui.btnDeleteNote->setIconSize(iconSize);
+    ui.btnDeleteNote->setText("");
+
+    // Timer icons (24x24 in petsprites/)
+    ui.startTime->setIcon(loadIconAsset("petsprites/play.png"));
+    ui.startTime->setIconSize(iconSize);
+    ui.startTime->setText("");
+
+    ui.pauseTime->setIcon(loadIconAsset("petsprites/pause.png"));
+    ui.pauseTime->setIconSize(iconSize);
+    ui.pauseTime->setText("");
+
+    ui.resetTime->setIcon(loadIconAsset("petsprites/rotate-ccw.png"));
+    ui.resetTime->setIconSize(iconSize);
+    ui.resetTime->setText("");
+
+    // To-do list icons (24x24 in petsprites/)
+    ui.addTask->setIcon(loadIconAsset("petsprites/plus.png"));
+    ui.addTask->setIconSize(iconSize);
+    ui.addTask->setText("");
+
+    ui.delTask->setIcon(loadIconAsset("petsprites/trash.png"));
+    ui.delTask->setIconSize(iconSize);
+    ui.delTask->setText("");
 
 
     //music player stuffs
@@ -60,10 +139,6 @@ CozyDeskFinal::CozyDeskFinal(QWidget* parent)
 
     connect(ui.songDropdown, &QComboBox::currentIndexChanged, this, [this](int i) {
         MP->playSongAt(i);
-        });
-
-    connect(ui.songDropdown, &QComboBox::currentIndexChanged, this, [this](int index) {
-        MP->playSongAt(index);
         });
 
     connect(ui.playButton, &QPushButton::clicked, this, [this]() {
@@ -117,7 +192,7 @@ CozyDeskFinal::CozyDeskFinal(QWidget* parent)
         });
 
 
-   // song changes > update the dropdown menu > dont trigger extra plays
+    // song changes > update the dropdown menu > dont trigger extra plays
     connect(MP, &MusicPlayer::songChange, this, [this](QString n) {
         ui.songDropdown->blockSignals(true);
         ui.songDropdown->setCurrentIndex(MP->getSongIndex());
@@ -181,10 +256,10 @@ CozyDeskFinal::CozyDeskFinal(QWidget* parent)
         ui.sessionLabel->setText("Done!!");
         alarmPlayer->setSource(QUrl("qrc:/sound/alarm.wav"));
         alarmPlayer->play();
-        if(ui.workRadio->isChecked())
-        notif->showMessage("Cozy desk", "Work time over! Time to relax :)", QSystemTrayIcon::Information, 3000);
-        else if(ui.breakRadio->isChecked())
-        notif->showMessage("Cozy desk", "Break time over! Time to get back to work..", QSystemTrayIcon::Information, 3000);
+        if (ui.workRadio->isChecked())
+            notif->showMessage("Cozy desk", "Work time over! Time to relax :)", QSystemTrayIcon::Information, 3000);
+        else if (ui.breakRadio->isChecked())
+            notif->showMessage("Cozy desk", "Break time over! Time to get back to work..", QSystemTrayIcon::Information, 3000);
         });
 
     connect(ui.pauseTime, &QPushButton::clicked, this, [this]() {
@@ -203,7 +278,7 @@ CozyDeskFinal::CozyDeskFinal(QWidget* parent)
         ui.workRadio->setAutoExclusive(true);
         ui.breakRadio->setAutoExclusive(true);
 
-        ui.timerSet->setTime(QTime(0,0,0));
+        ui.timerSet->setTime(QTime(0, 0, 0));
 
         });
 
@@ -223,7 +298,7 @@ CozyDeskFinal::CozyDeskFinal(QWidget* parent)
         activateWindow();
         });
 
-    
+
 
     //notes 
 
@@ -244,7 +319,7 @@ CozyDeskFinal::CozyDeskFinal(QWidget* parent)
 
     connect(ui.addTask, &QPushButton::clicked, this, [this]() {
         QString task = ui.taskInput->text();
-        if (task.isEmpty()) 
+        if (task.isEmpty())
             return;
         QListWidgetItem* item = new QListWidgetItem(task);  //creates like a row 
         item->setFlags(item->flags() | Qt::ItemIsUserCheckable); //  flag puts on/off & adds checkbox
@@ -255,7 +330,7 @@ CozyDeskFinal::CozyDeskFinal(QWidget* parent)
 
     connect(ui.delTask, &QPushButton::clicked, this, [this]() {
         int row = ui.taskList->currentRow();
-        if (row == -1) return; 
+        if (row == -1) return;
         ui.taskList->takeItem(row);
         });
 
@@ -264,10 +339,69 @@ CozyDeskFinal::CozyDeskFinal(QWidget* parent)
         font.setStrikeOut(item->checkState() == Qt::Checked);
         item->setFont(font);
         });
+
+    // ---------------------------------------------------------------
+    //SIDE BAR
+    //----------------------------------------------------------------
+
+    ui.stackedWidget->setCurrentIndex(0); // Start on HomeScreen
+    ui.sideBar->raise();
+    ui.sideBar->setMouseTracking(true);
+    ui.sideBar->installEventFilter(this);
+
+    const int collapsedWidth = ui.sideBar->width(); // e.g. 24
+    ui.sideBar->setMaximumWidth(collapsedWidth);
+    ui.sideBar->setMinimumWidth(collapsedWidth);
+
+    // Navigation buttons inside sideBar (shown when expanded)
+    auto* btnHome = new QPushButton("Home", ui.sideBar);
+    btnHome->setGeometry(8, 30, 134, 32);
+    btnHome->hide();
+
+    auto* btnNotes = new QPushButton("Notes", ui.sideBar);
+    btnNotes->setGeometry(8, 70, 134, 32);
+    btnNotes->hide();
+
+    connect(btnHome, &QPushButton::clicked, this, [this]() {
+        ui.stackedWidget->setCurrentIndex(0); // HomeScreen
+        ui.sideBar->raise();
+        });
+
+    connect(btnNotes, &QPushButton::clicked, this, [this]() {
+        ui.stackedWidget->setCurrentIndex(1); // NotesScreen
+        ui.sideBar->raise();
+        });
 }
 
+bool CozyDeskFinal::eventFilter(QObject* watched, QEvent* event)
+{
+    if (watched == ui.sideBar) {
+        const int collapsedWidth = 24; // Match your collapsed sideBar width
+        const int expandedWidth = 150;
 
+        if (event->type() == QEvent::Enter) {
+            ui.sideBar->setMinimumWidth(expandedWidth);
+            ui.sideBar->setMaximumWidth(expandedWidth);
+            ui.sideBar->resize(expandedWidth, ui.sideBar->height());
+            ui.sideBar->raise();
+            for (auto* btn : ui.sideBar->findChildren<QPushButton*>()) {
+                btn->show();
+            }
+        }
+        else if (event->type() == QEvent::Leave) {
+            if (!ui.sideBar->rect().contains(ui.sideBar->mapFromGlobal(QCursor::pos()))) {
+                for (auto* btn : ui.sideBar->findChildren<QPushButton*>()) {
+                    btn->hide();
+                }
+                ui.sideBar->setMinimumWidth(collapsedWidth);
+                ui.sideBar->setMaximumWidth(collapsedWidth);
+                ui.sideBar->resize(collapsedWidth, ui.sideBar->height());
+            }
+        }
+    }
+    return QMainWindow::eventFilter(watched, event);
+}
 
 CozyDeskFinal::~CozyDeskFinal()
-{}
-
+{
+}

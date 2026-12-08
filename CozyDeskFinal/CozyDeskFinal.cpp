@@ -168,7 +168,7 @@ CozyDeskFinal::CozyDeskFinal(QWidget* parent)
     connect(ui.startTime, &QPushButton::clicked, this, [this]() {
         int mins = ui.timerSet->time().minute();
         int secs = ui.timerSet->time().second();
-        if (mins == 0 && secs == 0) return;
+        if (!PT->ispaused() && mins == 0 && secs == 0) return;
 
         if (ui.workRadio->isChecked())
             ui.sessionLabel->setText("Working!");
@@ -195,10 +195,26 @@ CozyDeskFinal::CozyDeskFinal(QWidget* parent)
     connect(ui.resetTime, &QPushButton::clicked, this, [this]() {
         PT->resetTimer();
         ui.sessionLabel->setText("");
+
+        ui.workRadio->setAutoExclusive(false);
+        ui.breakRadio->setAutoExclusive(false);
+        ui.workRadio->setChecked(false);
+        ui.breakRadio->setChecked(false);
+        ui.workRadio->setAutoExclusive(true);
+        ui.breakRadio->setAutoExclusive(true);
+
+        ui.timerSet->setTime(QTime(0,0,0));
+
         });
 
     connect(PT, &PomodoroTimer::changeTime, this, [this](QString t) {
         ui.timeLabel->setText(t);
+        });
+
+    connect(ui.timerSet, &QTimeEdit::timeChanged, this, [this](const QTime& t) {
+        if (PT->isActive())
+            return;
+        ui.timeLabel->setText(QString("%1:%2").arg(t.minute(), 2, 10, QChar('0')).arg(t.second(), 2, 10, QChar('0')));
         });
 
     connect(notif, &QSystemTrayIcon::messageClicked, this, [this]() {

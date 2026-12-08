@@ -11,6 +11,8 @@ public:
 	void startTimer(int mins, int secs);
 	void pauseTimer();
 	void resetTimer();
+	bool ispaused() const;
+	bool isActive() const;
 signals:
 	void changeTime(QString time);
 	void playSound();
@@ -19,5 +21,6 @@ private slots:
 private:
 	QTimer* T;
 	int minutes, seconds;
+	int paused;
 };
 

@@ -27,14 +27,29 @@ void PomodoroTimer::tickTock() {
 	emit changeTime(time);
 }
 
+bool PomodoroTimer::ispaused() const {
+	return paused;
+}
+
+bool PomodoroTimer::isActive() const {
+	return T->isActive();
+}
 void PomodoroTimer::startTimer(int m, int s) {
-	minutes = m;
-	seconds = s;
+	if (T->isActive())
+		return;
+	if (!paused) {
+		minutes = m;
+		seconds = s;
+	}
+	paused = false;
 	T->start(1000);
 }
 
 void PomodoroTimer::pauseTimer() {
+	if (!T->isActive())
+		return;
 	T->stop();
+	paused = true;
 }
 
 void PomodoroTimer::resetTimer() {
@@ -42,5 +57,6 @@ void PomodoroTimer::resetTimer() {
 	minutes = 0;
 	seconds = 0;
 	emit changeTime("00:00");
+	paused = false;
 }
 

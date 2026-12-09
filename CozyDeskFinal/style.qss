@@ -11,7 +11,6 @@ QFrame#sideBar {
     border-radius: 0px;
 }
 
-/* Remove big white box / offset blue tint on outer frames */
 QFrame {
     background-color: transparent;
     border: none;
@@ -153,6 +152,62 @@ QListWidget {
             color: #1E2230;
         }
 
+    QListWidget#taskList {
+        padding: 6px;
+        outline: none;
+        show-decoration-selected: 0;
+    }
+
+        QListWidget#taskList::item {
+            padding: 0px;
+            margin: 0px;
+            border: none;
+            background: transparent;
+        }
+
+        QListWidget#taskList::indicator {
+            width: 0px;
+            height: 0px;
+            image: none;
+        }
+
+        QListWidget#taskList > QScrollBar:vertical,
+        QScrollArea > QScrollBar:vertical {
+            width: 10px;
+            background: #EFF3FC;
+            margin: 4px 2px 4px 0px;
+            border-radius: 5px;
+        }
+
+        QListWidget#taskList > QScrollBar::handle:vertical,
+        QScrollArea > QScrollBar::handle:vertical {
+            background: #8FA3D1;
+            min-height: 28px;
+            border-radius: 5px;
+        }
+
+            QListWidget#taskList > QScrollBar::handle:vertical:hover,
+            QScrollArea > QScrollBar::handle:vertical:hover {
+                background: #526287;
+            }
+
+        QListWidget#taskList > QScrollBar::add-line:vertical,
+        QListWidget#taskList > QScrollBar::sub-line:vertical,
+        QScrollArea > QScrollBar::add-line:vertical,
+        QScrollArea > QScrollBar::sub-line:vertical {
+            height: 0px;
+            width: 0px;
+            background: transparent;
+            border: none;
+        }
+
+        QListWidget#taskList > QScrollBar::add-page:vertical,
+        QListWidget#taskList > QScrollBar::sub-page:vertical,
+        QScrollArea > QScrollBar::add-page:vertical,
+        QScrollArea > QScrollBar::sub-page:vertical {
+            background: transparent;
+        }
+
 QCheckBox::indicator {
     width: 16px;
     height: 16px;
@@ -201,7 +256,6 @@ QSlider::handle:horizontal {
     margin: -5px 0;
 }
 
-/* Card frames for Timer, Music Player, and To-Do (pet stays frameless) */
 QFrame#timerFrame,
 QFrame#musicFrame,
 QFrame#todoFrame {
@@ -210,15 +264,37 @@ QFrame#todoFrame {
     border-radius: 14px;
 }
 
-/* Keep pet area completely transparent & borderless */
 QFrame#petFrame {
     background-color: transparent;
     border: none;
 }
 
-
 QFrame#todolistFrame {
     background-color: #F7F9FE;
     border: 1px solid #CFD8EE;
     border-radius: 14px;
+}
+
+QScrollArea {
+    background-color: transparent;
+    border: none;
+}
+
+QWidget#scrollContent {
+    background-color: transparent;
+    border: none;
+}
+
+QScrollBar:horizontal,
+QScrollBar::handle:horizontal,
+QScrollBar::add-line:horizontal,
+QScrollBar::sub-line:horizontal,
+QScrollBar::up-arrow:vertical,
+QScrollBar::down-arrow:vertical,
+QScrollBar::left-arrow:horizontal,
+QScrollBar::right-arrow:horizontal {
+    width: 0px;
+    height: 0px;
+    background: transparent;
+    border: none;
 }

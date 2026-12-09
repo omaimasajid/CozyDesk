@@ -19,12 +19,12 @@ void todoProgChart::paintEvent(QPaintEvent*) {
     qreal pen = side * 0.14;
     QRectF r((width() - side) / 2.0 + pen / 2, (height() - side) / 2.0 + pen / 2, side - pen, side - pen);
 
-    p.setPen(QPen(QColor("#d9d4ee"), pen));
+    p.setPen(QPen(QColor("#B4BFDE"), pen));
     p.drawEllipse(r);
 
     double frac = total ? double(done) / total : 0.0;
     if (frac > 0) {
-        QPen fg(QColor("#7f77dd"), pen);
+        QPen fg(QColor("#5A678F"), pen);
         fg.setCapStyle(Qt::RoundCap);
         p.setPen(fg);
         p.drawArc(r, 90 * 16, -int(frac * 360 * 16));

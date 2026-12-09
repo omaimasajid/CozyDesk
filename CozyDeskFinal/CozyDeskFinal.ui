@@ -552,6 +552,55 @@ color: black;
        <string>TextLabel</string>
       </property>
      </widget>
+     <widget class="QWidget" name="Dwidget" native="true">
+      <property name="geometry">
+       <rect>
+        <x>390</x>
+        <y>270</y>
+        <width>101</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <widget class="QWidget" name="widget_2" native="true">
+       <property name="geometry">
+        <rect>
+         <x>70</x>
+         <y>40</y>
+         <width>91</width>
+         <height>41</height>
+        </rect>
+       </property>
+      </widget>
+     </widget>
+     <widget class="QWidget" name="Rwidget" native="true">
+      <property name="geometry">
+       <rect>
+        <x>530</x>
+        <y>270</y>
+        <width>101</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <widget class="QWidget" name="widget_4" native="true">
+       <property name="geometry">
+        <rect>
+         <x>70</x>
+         <y>40</y>
+         <width>91</width>
+         <height>41</height>
+        </rect>
+       </property>
+      </widget>
+     </widget>
+     <zorder>Rwidget</zorder>
+     <zorder>Dwidget</zorder>
+     <zorder>todolistFrame</zorder>
+     <zorder>petFrame</zorder>
+     <zorder>musicFrame</zorder>
+     <zorder>timerFrame</zorder>
+     <zorder>donut</zorder>
+     <zorder>doneLabel</zorder>
+     <zorder>remainingLabel</zorder>
     </widget>
     <widget class="QWidget" name="NotesScreen">
      <widget class="QFrame" name="notesFrame">

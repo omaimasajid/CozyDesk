@@ -18,6 +18,7 @@ public:
 protected:
     void updateProg();
     bool eventFilter(QObject* watched, QEvent* event) override;
+    void applyShadow(QWidget* w);
 
 private:
     Ui::CozyDeskFinalClass ui;

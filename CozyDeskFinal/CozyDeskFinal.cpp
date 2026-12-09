@@ -24,6 +24,8 @@
 #include <QComboBox>
 #include <QDebug>
 #include <QHBoxLayout>
+#include <QGraphicsDropShadowEffect>
+#include <QColor>
 
 namespace {
     QIcon loadIconAsset(const QString& relativePath)
@@ -52,6 +54,15 @@ CozyDeskFinal::CozyDeskFinal(QWidget* parent)
     : QMainWindow(parent)
 {
     ui.setupUi(this);
+
+    applyShadow(ui.musicFrame);
+    applyShadow(ui.notesFrame);
+    applyShadow(ui.timerFrame);
+    applyShadow(ui.todolistFrame);
+    applyShadow(ui.Dwidget);
+    applyShadow(ui.Rwidget);
+
+
     setMinimumSize(0, 0);
     setMaximumSize(QWIDGETSIZE_MAX, QWIDGETSIZE_MAX);
     resize(1200, 800);
@@ -379,6 +390,20 @@ CozyDeskFinal::CozyDeskFinal(QWidget* parent)
         });
 
     updateProg();
+}
+
+void CozyDeskFinal::applyShadow(QWidget* widget)
+{
+    QGraphicsDropShadowEffect* s =
+        new QGraphicsDropShadowEffect(widget);
+
+    s->setBlurRadius(25);
+    s->setXOffset(0);
+    s->setYOffset(5);
+
+    s->setColor(QColor(80, 100, 140, 45));
+
+    widget->setGraphicsEffect(s);
 }
 
 //todolist progress chart 

@@ -16,6 +16,7 @@ public:
     ~CozyDeskFinal();
 
 protected:
+    void updateProg();
     bool eventFilter(QObject* watched, QEvent* event) override;
 
 private:

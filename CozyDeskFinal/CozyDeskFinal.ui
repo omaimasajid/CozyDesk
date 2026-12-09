@@ -6,9 +6,15 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>900</width>
-    <height>800</height>
+    <width>1240</width>
+    <height>920</height>
    </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>1240</width>
+    <height>920</height>
+   </size>
   </property>
   <property name="maximumSize">
    <size>
@@ -25,8 +31,8 @@
      <rect>
       <x>40</x>
       <y>0</y>
-      <width>900</width>
-      <height>800</height>
+      <width>1241</width>
+      <height>871</height>
      </rect>
     </property>
     <widget class="QWidget" name="HomeScreen">
@@ -34,9 +40,9 @@
       <property name="geometry">
        <rect>
         <x>20</x>
-        <y>450</y>
-        <width>801</width>
-        <height>311</height>
+        <y>510</y>
+        <width>1151</width>
+        <height>351</height>
        </rect>
       </property>
       <property name="frameShape">
@@ -48,9 +54,9 @@
       <widget class="QLineEdit" name="taskInput">
        <property name="geometry">
         <rect>
-         <x>170</x>
-         <y>60</y>
-         <width>491</width>
+         <x>270</x>
+         <y>30</y>
+         <width>681</width>
          <height>31</height>
         </rect>
        </property>
@@ -58,18 +64,18 @@
       <widget class="QListWidget" name="taskList">
        <property name="geometry">
         <rect>
-         <x>40</x>
+         <x>10</x>
          <y>120</y>
-         <width>741</width>
-         <height>171</height>
+         <width>1111</width>
+         <height>221</height>
         </rect>
        </property>
       </widget>
       <widget class="QPushButton" name="addTask">
        <property name="geometry">
         <rect>
-         <x>110</x>
-         <y>50</y>
+         <x>190</x>
+         <y>30</y>
          <width>31</width>
          <height>31</height>
         </rect>
@@ -81,7 +87,7 @@
       <widget class="QPushButton" name="delTask">
        <property name="geometry">
         <rect>
-         <x>710</x>
+         <x>1050</x>
          <y>130</y>
          <width>61</width>
          <height>41</height>
@@ -108,8 +114,8 @@
      <widget class="QFrame" name="petFrame">
       <property name="geometry">
        <rect>
-        <x>100</x>
-        <y>40</y>
+        <x>160</x>
+        <y>10</y>
         <width>211</width>
         <height>201</height>
        </rect>
@@ -153,9 +159,9 @@
      <widget class="QFrame" name="musicFrame">
       <property name="geometry">
        <rect>
-        <x>240</x>
-        <y>290</y>
-        <width>341</width>
+        <x>300</x>
+        <y>330</y>
+        <width>611</width>
         <height>131</height>
        </rect>
       </property>
@@ -168,9 +174,9 @@
       <widget class="QSlider" name="playerSlider">
        <property name="geometry">
         <rect>
-         <x>20</x>
+         <x>100</x>
          <y>50</y>
-         <width>281</width>
+         <width>411</width>
          <height>16</height>
         </rect>
        </property>
@@ -181,7 +187,7 @@
       <widget class="QPushButton" name="playButton">
        <property name="geometry">
         <rect>
-         <x>140</x>
+         <x>290</x>
          <y>80</y>
          <width>31</width>
          <height>24</height>
@@ -211,7 +217,7 @@ color: black;
       <widget class="QPushButton" name="nextButton">
        <property name="geometry">
         <rect>
-         <x>170</x>
+         <x>320</x>
          <y>80</y>
          <width>31</width>
          <height>24</height>
@@ -241,7 +247,7 @@ color: black;
       <widget class="QPushButton" name="prevButton">
        <property name="geometry">
         <rect>
-         <x>110</x>
+         <x>260</x>
          <y>80</y>
          <width>31</width>
          <height>24</height>
@@ -271,8 +277,8 @@ color: black;
       <widget class="QPushButton" name="volButton">
        <property name="geometry">
         <rect>
-         <x>20</x>
-         <y>80</y>
+         <x>530</x>
+         <y>40</y>
          <width>31</width>
          <height>24</height>
         </rect>
@@ -301,8 +307,8 @@ color: black;
       <widget class="QSlider" name="volSlider">
        <property name="geometry">
         <rect>
-         <x>20</x>
-         <y>110</y>
+         <x>510</x>
+         <y>70</y>
          <width>91</width>
          <height>16</height>
         </rect>
@@ -314,9 +320,9 @@ color: black;
       <widget class="QComboBox" name="songDropdown">
        <property name="geometry">
         <rect>
-         <x>80</x>
+         <x>110</x>
          <y>10</y>
-         <width>201</width>
+         <width>391</width>
          <height>24</height>
         </rect>
        </property>
@@ -324,7 +330,7 @@ color: black;
       <widget class="QPushButton" name="repeatButton">
        <property name="geometry">
         <rect>
-         <x>230</x>
+         <x>380</x>
          <y>80</y>
          <width>21</width>
          <height>21</height>
@@ -355,8 +361,8 @@ color: black;
       <widget class="QPushButton" name="fileButton">
        <property name="geometry">
         <rect>
-         <x>290</x>
-         <y>90</y>
+         <x>10</x>
+         <y>10</y>
          <width>31</width>
          <height>24</height>
         </rect>
@@ -387,10 +393,10 @@ color: black;
      <widget class="QFrame" name="timerFrame">
       <property name="geometry">
        <rect>
-        <x>460</x>
-        <y>20</y>
-        <width>361</width>
-        <height>231</height>
+        <x>680</x>
+        <y>30</y>
+        <width>461</width>
+        <height>271</height>
        </rect>
       </property>
       <property name="frameShape">
@@ -402,7 +408,7 @@ color: black;
       <widget class="QPushButton" name="startTime">
        <property name="geometry">
         <rect>
-         <x>280</x>
+         <x>380</x>
          <y>30</y>
          <width>61</width>
          <height>31</height>
@@ -415,8 +421,8 @@ color: black;
       <widget class="QPushButton" name="pauseTime">
        <property name="geometry">
         <rect>
-         <x>280</x>
-         <y>90</y>
+         <x>380</x>
+         <y>120</y>
          <width>61</width>
          <height>31</height>
         </rect>
@@ -428,8 +434,8 @@ color: black;
       <widget class="QPushButton" name="resetTime">
        <property name="geometry">
         <rect>
-         <x>280</x>
-         <y>150</y>
+         <x>380</x>
+         <y>220</y>
          <width>61</width>
          <height>31</height>
         </rect>
@@ -441,8 +447,8 @@ color: black;
       <widget class="QTimeEdit" name="timerSet">
        <property name="geometry">
         <rect>
-         <x>70</x>
-         <y>110</y>
+         <x>180</x>
+         <y>140</y>
          <width>91</width>
          <height>41</height>
         </rect>
@@ -454,8 +460,8 @@ color: black;
       <widget class="QLabel" name="timeLabel">
        <property name="geometry">
         <rect>
-         <x>50</x>
-         <y>20</y>
+         <x>170</x>
+         <y>50</y>
          <width>141</width>
          <height>81</height>
         </rect>
@@ -486,10 +492,10 @@ color: black;
       <widget class="QRadioButton" name="workRadio">
        <property name="geometry">
         <rect>
-         <x>10</x>
-         <y>190</y>
+         <x>110</x>
+         <y>230</y>
          <width>90</width>
-         <height>16</height>
+         <height>21</height>
         </rect>
        </property>
        <property name="text">
@@ -499,14 +505,50 @@ color: black;
       <widget class="QRadioButton" name="breakRadio">
        <property name="geometry">
         <rect>
-         <x>150</x>
-         <y>190</y>
+         <x>240</x>
+         <y>230</y>
          <width>90</width>
          <height>21</height>
         </rect>
        </property>
        <property name="text">
         <string>Break timer</string>
+       </property>
+      </widget>
+     </widget>
+     <widget class="todoProgChart" name="donut" native="true">
+      <property name="geometry">
+       <rect>
+        <x>380</x>
+        <y>10</y>
+        <width>281</width>
+        <height>211</height>
+       </rect>
+      </property>
+      <widget class="QLabel" name="doneLabel">
+       <property name="geometry">
+        <rect>
+         <x>20</x>
+         <y>190</y>
+         <width>91</width>
+         <height>16</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>TextLabel</string>
+       </property>
+      </widget>
+      <widget class="QLabel" name="remainingLabel">
+       <property name="geometry">
+        <rect>
+         <x>170</x>
+         <y>190</y>
+         <width>91</width>
+         <height>16</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>TextLabel</string>
        </property>
       </widget>
      </widget>
@@ -517,8 +559,8 @@ color: black;
        <rect>
         <x>0</x>
         <y>0</y>
-        <width>860</width>
-        <height>800</height>
+        <width>1191</width>
+        <height>901</height>
        </rect>
       </property>
       <property name="minimumSize">
@@ -536,10 +578,10 @@ color: black;
       <widget class="QTextEdit" name="noteEditor">
        <property name="geometry">
         <rect>
-         <x>200</x>
-         <y>130</y>
-         <width>591</width>
-         <height>621</height>
+         <x>210</x>
+         <y>150</y>
+         <width>921</width>
+         <height>731</height>
         </rect>
        </property>
       </widget>
@@ -547,18 +589,18 @@ color: black;
        <property name="geometry">
         <rect>
          <x>10</x>
-         <y>190</y>
+         <y>220</y>
          <width>181</width>
-         <height>561</height>
+         <height>651</height>
         </rect>
        </property>
       </widget>
       <widget class="QLineEdit" name="noteTitleEdit">
        <property name="geometry">
         <rect>
-         <x>200</x>
+         <x>310</x>
          <y>20</y>
-         <width>591</width>
+         <width>661</width>
          <height>31</height>
         </rect>
        </property>
@@ -566,8 +608,8 @@ color: black;
       <widget class="QPushButton" name="btnBold">
        <property name="geometry">
         <rect>
-         <x>610</x>
-         <y>80</y>
+         <x>760</x>
+         <y>90</y>
          <width>31</width>
          <height>21</height>
         </rect>
@@ -579,8 +621,8 @@ color: black;
       <widget class="QPushButton" name="btnBullet">
        <property name="geometry">
         <rect>
-         <x>480</x>
-         <y>80</y>
+         <x>630</x>
+         <y>90</y>
          <width>31</width>
          <height>21</height>
         </rect>
@@ -593,7 +635,7 @@ color: black;
        <property name="geometry">
         <rect>
          <x>130</x>
-         <y>140</y>
+         <y>150</y>
          <width>61</width>
          <height>31</height>
         </rect>
@@ -606,7 +648,7 @@ color: black;
        <property name="geometry">
         <rect>
          <x>40</x>
-         <y>70</y>
+         <y>100</y>
          <width>121</width>
          <height>21</height>
         </rect>
@@ -618,8 +660,8 @@ color: black;
       <widget class="QPushButton" name="btnHeading">
        <property name="geometry">
         <rect>
-         <x>340</x>
-         <y>80</y>
+         <x>490</x>
+         <y>90</y>
          <width>31</width>
          <height>21</height>
         </rect>
@@ -632,13 +674,26 @@ color: black;
        <property name="geometry">
         <rect>
          <x>10</x>
-         <y>140</y>
+         <y>150</y>
          <width>71</width>
          <height>31</height>
         </rect>
        </property>
        <property name="text">
         <string>PushButton</string>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="btnSave">
+       <property name="geometry">
+        <rect>
+         <x>1140</x>
+         <y>820</y>
+         <width>41</width>
+         <height>31</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>💾</string>
        </property>
       </widget>
       <widget class="QLabel" name="NoteLabel">
@@ -654,19 +709,6 @@ color: black;
         <string>Notes</string>
        </property>
       </widget>
-      <widget class="QPushButton" name="btnSave">
-       <property name="geometry">
-        <rect>
-         <x>800</x>
-         <y>710</y>
-         <width>41</width>
-         <height>31</height>
-        </rect>
-       </property>
-       <property name="text">
-        <string>💾</string>
-       </property>
-      </widget>
      </widget>
     </widget>
    </widget>
@@ -676,7 +718,7 @@ color: black;
       <x>0</x>
       <y>0</y>
       <width>41</width>
-      <height>871</height>
+      <height>891</height>
      </rect>
     </property>
     <property name="frameShape">
@@ -692,13 +734,22 @@ color: black;
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>900</width>
+     <width>1240</width>
      <height>21</height>
     </rect>
    </property>
   </widget>
+  <widget class="QStatusBar" name="statusBar"/>
  </widget>
  <layoutdefault spacing="6" margin="11"/>
+ <customwidgets>
+  <customwidget>
+   <class>todoProgChart</class>
+   <extends>QWidget</extends>
+   <header>todoprogchart.h</header>
+   <container>1</container>
+  </customwidget>
+ </customwidgets>
  <resources>
   <include location="CozyDeskFinal.qrc"/>
  </resources>

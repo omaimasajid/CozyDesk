@@ -326,18 +326,21 @@ CozyDeskFinal::CozyDeskFinal(QWidget* parent)
         item->setCheckState(Qt::Unchecked);
         ui.taskList->addItem(item);
         ui.taskInput->clear();
+        updateProg();
         });
 
     connect(ui.delTask, &QPushButton::clicked, this, [this]() {
         int row = ui.taskList->currentRow();
         if (row == -1) return;
         ui.taskList->takeItem(row);
+        updateProg();
         });
 
     connect(ui.taskList, &QListWidget::itemChanged, this, [this](QListWidgetItem* item) {
         QFont font = item->font();
         font.setStrikeOut(item->checkState() == Qt::Checked);
         item->setFont(font);
+        updateProg();
         });
 
     // ---------------------------------------------------------------
@@ -371,6 +374,22 @@ CozyDeskFinal::CozyDeskFinal(QWidget* parent)
         ui.stackedWidget->setCurrentIndex(1); // NotesScreen
         ui.sideBar->raise();
         });
+
+    updateProg();
+}
+
+//todolist progress chart 
+
+void CozyDeskFinal::updateProg() {
+    int total = ui.taskList->count();
+    int done = 0;
+    for (int i = 0; i < total; i++)
+        if (ui.taskList->item(i)->checkState() == Qt::Checked)
+            done++;
+
+    ui.donut->setProgress(done, total);
+    ui.doneLabel->setText("Done: " + QString::number(done));
+    ui.remainingLabel->setText("Remaining: " + QString::number(total - done));
 }
 
 bool CozyDeskFinal::eventFilter(QObject* watched, QEvent* event)

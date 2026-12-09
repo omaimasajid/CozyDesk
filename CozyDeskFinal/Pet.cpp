@@ -6,9 +6,9 @@
 #include <QDebug>
 
 petwidget::petwidget(QWidget* parent): QLabel(parent){
-	idlePix = QPixmap("petsprites/idle.png");
-	hoverPix = QPixmap("petsprites/hover.png");
-	listeningPix = QPixmap("petsprites/music.png");
+	idlePix = QPixmap("petsprites/petIdle.png");
+	hoverPix = QPixmap("petsprites/petGreet.png");
+	listeningPix = QPixmap("petsprites/petMusic.png");
 	currentState = Idle;
 	setPixmap(idlePix);
 	setScaledContents(true);

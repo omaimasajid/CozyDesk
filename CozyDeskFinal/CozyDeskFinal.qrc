@@ -1,12 +1,12 @@
 <RCC>
     <qresource prefix="/CozyDeskFinal">
         <file>style.qss</file>
-        <file>catIcon.ico</file>
         <file>sad.png</file>
         <file>petsprites/petMusic.png</file>
         <file>petsprites/petIdle.png</file>
         <file>petsprites/petSleep.png</file>
         <file>petsprites/petGreet.png</file>
         <file>petsprites/petStudy.png</file>
+        <file>catIcon.ico</file>
     </qresource>
 </RCC>

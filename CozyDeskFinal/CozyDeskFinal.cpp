@@ -52,6 +52,9 @@ CozyDeskFinal::CozyDeskFinal(QWidget* parent)
     : QMainWindow(parent)
 {
     ui.setupUi(this);
+    setMinimumSize(0, 0);
+    setMaximumSize(QWIDGETSIZE_MAX, QWIDGETSIZE_MAX);
+    resize(1200, 800);
     // this is for the fancy style
     QFile file("style.qss");
     if (file.open(QFile::ReadOnly)) {

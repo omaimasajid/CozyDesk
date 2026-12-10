@@ -522,22 +522,52 @@ CozyDeskFinal::CozyDeskFinal(QWidget* parent)
     ui.sideBar->setMouseTracking(true);
     ui.sideBar->installEventFilter(this);
 
+    auto* btnMenu = new QPushButton(ui.sideBar);
+    btnMenu->setObjectName("btnMenu");
+    btnMenu->setIcon(loadIconAsset("petsprites/menu.png"));
+    btnMenu->setIconSize(QSize(16, 16));
+    btnMenu->setGeometry(2, 6, 20, 24);
+    btnMenu->setCursor(Qt::PointingHandCursor);
+    btnMenu->setFlat(true);
+    btnMenu->setStyleSheet(
+        "QPushButton { background: transparent; border: none; padding: 0px; }"
+        "QPushButton:hover { background: rgba(143, 163, 209, 0.25); border-radius: 4px; }"
+    );
+    btnMenu->show();
+
     auto* btnHome = new QPushButton("Home", ui.sideBar);
-    btnHome->setGeometry(8, 30, 134, 32);
+    btnHome->setObjectName("btnHome");
+    btnHome->setGeometry(8, 40, 134, 32);
     btnHome->hide();
 
     auto* btnNotes = new QPushButton("Notes", ui.sideBar);
-    btnNotes->setGeometry(8, 70, 134, 32);
+    btnNotes->setObjectName("btnNotes");
+    btnNotes->setGeometry(8, 80, 134, 32);
     btnNotes->hide();
 
-    connect(btnHome, &QPushButton::clicked, this, [this]() {
-        ui.stackedWidget->setCurrentIndex(0);
+    auto setSideBarExpanded = [this, btnHome, btnNotes](bool expanded) {
+        ui.sideBar->setGeometry(
+            0, 0,
+            expanded ? kExpandedSideBarWidth : kCollapsedSideBarWidth,
+            ui.centralWidget->height()
+        );
         ui.sideBar->raise();
+        btnHome->setVisible(expanded);
+        btnNotes->setVisible(expanded);
+        };
+
+    connect(btnMenu, &QPushButton::clicked, this, [btnHome, setSideBarExpanded]() {
+        setSideBarExpanded(!btnHome->isVisible());
         });
 
-    connect(btnNotes, &QPushButton::clicked, this, [this]() {
+    connect(btnHome, &QPushButton::clicked, this, [this, setSideBarExpanded]() {
+        ui.stackedWidget->setCurrentIndex(0);
+        setSideBarExpanded(false);
+        });
+
+    connect(btnNotes, &QPushButton::clicked, this, [this, setSideBarExpanded]() {
         ui.stackedWidget->setCurrentIndex(1);
-        ui.sideBar->raise();
+        setSideBarExpanded(false);
         });
 
     updateProg();
@@ -555,8 +585,8 @@ void CozyDeskFinal::resizeEvent(QResizeEvent* event)
     }
 
     if (ui.sideBar && ui.centralWidget) {
-        auto* firstBtn = ui.sideBar->findChild<QPushButton*>();
-        const int w = (firstBtn && firstBtn->isVisible()) ? kExpandedSideBarWidth : kCollapsedSideBarWidth;
+        auto* btnHome = ui.sideBar->findChild<QPushButton*>("btnHome");
+        const int w = (btnHome && btnHome->isVisible()) ? kExpandedSideBarWidth : kCollapsedSideBarWidth;
         ui.sideBar->setGeometry(0, 0, w, ui.centralWidget->height());
         ui.sideBar->raise();
     }
@@ -621,7 +651,9 @@ bool CozyDeskFinal::eventFilter(QObject* watched, QEvent* event)
         else if (event->type() == QEvent::Leave) {
             if (!ui.sideBar->rect().contains(ui.sideBar->mapFromGlobal(QCursor::pos()))) {
                 for (auto* btn : ui.sideBar->findChildren<QPushButton*>()) {
-                    btn->hide();
+                    if (btn->objectName() != "btnMenu") {
+                        btn->hide();
+                    }
                 }
                 ui.sideBar->setGeometry(0, 0, kCollapsedSideBarWidth, ui.centralWidget->height());
                 ui.sideBar->raise();

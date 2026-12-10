@@ -175,6 +175,8 @@ CozyDeskFinal::CozyDeskFinal(QWidget* parent)
     applyShadow(ui.todolistFrame);
     applyShadow(ui.Dwidget);
     applyShadow(ui.Rwidget);
+    applyShadow(ui.chartFrame);
+    applyShadow(ui.sideBar);
 
     setMinimumSize(0, 0);
     setMaximumSize(QWIDGETSIZE_MAX, QWIDGETSIZE_MAX);

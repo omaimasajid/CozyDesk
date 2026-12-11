@@ -5,6 +5,7 @@
 #include <QLineEdit>
 #include <QMap>
 #include <QString>
+#include "DSA.h"
 
 class Notes : public QObject {
     Q_OBJECT

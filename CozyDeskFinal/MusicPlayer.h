@@ -4,6 +4,7 @@
 #include <QAudioOutput>
 #include <QStringList>
 #include <QFileDialog>
+#include "DSA.h"
 
 class MusicPlayer : public QObject
 {

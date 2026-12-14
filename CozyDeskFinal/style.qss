@@ -243,7 +243,7 @@ QComboBox {
 }
 
 QSlider::groove:horizontal {
-    background-color: #36455C;
+    background-color: #3687C7;
     height: 4px;
     border-radius: 2px;
 }

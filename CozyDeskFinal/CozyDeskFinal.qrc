@@ -8,5 +8,6 @@
         <file>petsprites/petGreet.png</file>
         <file>petsprites/petStudy.png</file>
         <file>catIcon.ico</file>
+        <file>musicNote.png</file>
     </qresource>
 </RCC>

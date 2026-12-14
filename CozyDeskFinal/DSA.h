@@ -87,7 +87,7 @@ public:
     }
 };
 
-//sorting for qstring list
+//sorting for music player
 inline void mergeSort(QStringList& a, int l, int r) {
     if (l >= r)
         return;

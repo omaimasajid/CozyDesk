@@ -241,6 +241,9 @@ CozyDeskFinal::CozyDeskFinal(QWidget* parent)
     ui.volSlider->hide();
     ui.playButton->setText("▶");
 
+    QPixmap pix(":/CozyDeskFinal/musicNote.png");
+    ui.musicLabel->setPixmap(pix.scaled(35, 35, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+
     // user does smt > code reacts
     connect(ui.fileButton, &QPushButton::clicked, this, [this]() {
         QStringList files = QFileDialog::getOpenFileNames(this, "Select a song", "",

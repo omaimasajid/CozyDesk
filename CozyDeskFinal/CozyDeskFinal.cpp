@@ -30,6 +30,7 @@
 #include <QHBoxLayout>
 #include <QVBoxLayout>
 #include <QGraphicsDropShadowEffect>
+#include <QLabel>
 #include <QColor>
 #include <QScrollArea>
 #include <QResizeEvent>
@@ -303,12 +304,18 @@ CozyDeskFinal::CozyDeskFinal(QWidget* parent)
         MP->setVolume(v);
         });
 
-    connect(ui.playerSlider, &QSlider::sliderMoved, this, [this](int v) {
-        MP->setMusicSlider(v);
-        });
+    // song timestamp label
+    auto formatTime = [](qint64 ms) {
+        int total = static_cast<int>(ms / 1000);
+        return QString("%1:%2").arg(total / 60).arg(total % 60, 2, 10, QChar('0'));
+        };
 
-    connect(MP, &MusicPlayer::positionChange, this, [this](qint64 p) {
+    QLabel* songTimeLabel = ui.songTimeLabel;
+    songTimeLabel->setText("0:00 / 0:00");   
+
+    connect(MP, &MusicPlayer::positionChange, this, [this, songTimeLabel, formatTime](qint64 p) {
         qint64 dur = MP->getDuration();
+        songTimeLabel->setText(formatTime(p) + " / " + formatTime(dur));   
         if (dur <= 0) {
             return;
         }
@@ -317,8 +324,9 @@ CozyDeskFinal::CozyDeskFinal(QWidget* parent)
         ui.playerSlider->blockSignals(false);
         });
 
-    connect(MP, &MusicPlayer::durationChange, this, [this](qint64) {
+    connect(MP, &MusicPlayer::durationChange, this, [this, songTimeLabel, formatTime](qint64 d) {
         ui.playerSlider->setMaximum(1000);
+        songTimeLabel->setText("0:00 / " + formatTime(d));  
         });
 
     // song changes > update the dropdown menu > dont trigger extra plays

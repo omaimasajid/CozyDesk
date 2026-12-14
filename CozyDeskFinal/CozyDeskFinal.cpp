@@ -248,13 +248,17 @@ CozyDeskFinal::CozyDeskFinal(QWidget* parent)
     connect(ui.fileButton, &QPushButton::clicked, this, [this]() {
         QStringList files = QFileDialog::getOpenFileNames(this, "Select a song", "",
             "Audio Files (*.mp3 *.wav *.flac *.ogg)");
+        if (files.isEmpty())
+            return;
+
         MP->loadfiles(files);
         ui.songDropdown->blockSignals(true);
         ui.songDropdown->clear();
-        for (const QString& songFile : files) {
+        for (const QString& songFile : MP->getPlaylist()) {
             QFileInfo info(songFile);
             ui.songDropdown->addItem(info.fileName());
         }
+
         ui.songDropdown->blockSignals(false);
         });
 

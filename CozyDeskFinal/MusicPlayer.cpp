@@ -52,6 +52,7 @@ void MusicPlayer::playSong() {
 	}
 }
 
+
 void MusicPlayer::pauseSong() {
 	mp->pause();
 	//pet
@@ -82,14 +83,20 @@ void MusicPlayer::toggleRepeat() {
 	isRepeat = !isRepeat;
 }
 
+
 void MusicPlayer::loadfiles(QStringList f) {
 	if (!f.isEmpty()) {
+		mergeSort(f, 0, f.size() - 1);
 		playlist = f;
 		songIndex = 0;
 		mp->setSource(QUrl::fromLocalFile(playlist[songIndex]));
 		//pet
 		check = true;
 	}
+}
+
+QStringList MusicPlayer::getPlaylist() const { 
+	return playlist;
 }
 
 void MusicPlayer::playSongAt(int i) {

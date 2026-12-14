@@ -22,6 +22,7 @@ public:
 	int getSongIndex();
 	void toggleRepeat();
 	bool hasSongs() const;
+	QStringList getPlaylist() const;
 	qint64 getDuration();   //qint64 datatype for large nums, used for millisec
 signals:
 	void positionChange(qint64 p);
